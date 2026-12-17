@@ -10,8 +10,20 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-if "GEMINI_API_KEY" in st.secrets:
-    os.environ["GEMINI_API_KEY"] = st.secrets["GEMINI_API_KEY"]
+st.set_page_config(
+    page_title="ROAD_EYE | AI Road Safety",
+    page_icon="🛡️",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
+
+try:
+    secret_api_key = st.secrets.get("GEMINI_API_KEY")
+except FileNotFoundError:
+    secret_api_key = None
+
+if secret_api_key:
+    os.environ["GEMINI_API_KEY"] = secret_api_key
 from dotenv import load_dotenv
 from openai import (
     APIConnectionError,
@@ -34,15 +46,8 @@ from backend import (
 from db import create_chat_session, get_chat_messages, init_db, save_chat_message
 
 
-load_dotenv()
+load_dotenv(dotenv_path=Path(__file__).with_name(".env"))
 init_db()
-
-st.set_page_config(
-    page_title="ROAD_EYE | AI Road Safety",
-    page_icon="🛡️",
-    layout="wide",
-    initial_sidebar_state="expanded",
-)
 
 
 def apply_theme() -> None:
@@ -75,15 +80,14 @@ def apply_theme() -> None:
             color: var(--ink);
         }
 
-        [data-testid="stHeader"], [data-testid="stToolbar"], #MainMenu, footer {
+         [data-testid="stToolbar"], #MainMenu, footer {
             visibility: hidden;
         }
 
         [data-testid="stSidebar"] {
             background: linear-gradient(180deg, #07182e 0%, #0c203a 100%);
             border-right: 1px solid rgba(255,255,255,.08);
-        }
-        [data-testid="stSidebar"] {
+        }[data-testid="stSidebar"] {
     display: block !important;
     visibility: visible !important;
     width: 250px !important;
