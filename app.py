@@ -83,6 +83,12 @@ def apply_theme() -> None:
             background: linear-gradient(180deg, #07182e 0%, #0c203a 100%);
             border-right: 1px solid rgba(255,255,255,.08);
         }
+        [data-testid="stSidebar"] {
+    display: block !important;
+    visibility: visible !important;
+    width: 250px !important;
+    min-width: 250px !important;
+}
 
         [data-testid="stSidebar"] * {
             color: #dbe8f7;
