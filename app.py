@@ -5,9 +5,13 @@ import math
 import os
 from collections import Counter
 from datetime import datetime
+from pathlib import Path
 
 import pandas as pd
 import streamlit as st
+
+if "GEMINI_API_KEY" in st.secrets:
+    os.environ["GEMINI_API_KEY"] = st.secrets["GEMINI_API_KEY"]
 from dotenv import load_dotenv
 from openai import (
     APIConnectionError,
